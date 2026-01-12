@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Firewall Admin Login</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-red-900 min-h-screen flex flex-col items-center justify-center">
+    <h2 class="text-2xl font-bold mb-6">Admin Login</h2>
+
+    {% if error %}
+        <p class="text-red-600 mb-4">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST" class="bg-white p-8 rounded shadow-md flex flex-col items-center w-80">
+        <input type="text" name="username" placeholder="Username" required class="mb-4 w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-center">
+        <input type="password" name="password" placeholder="Password" required class="mb-6 w-full px-4 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400 text-center">
+        <button type="submit" class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded">Login</button>
+    </form>
+</body>
+</html>

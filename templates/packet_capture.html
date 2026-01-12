@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QUOR – Packet Capture</title>
+    <meta charset="UTF-8">
+
+    <style>
+    body { background:#020617; color:white; font-family:Arial; }
+    table { width:100%; border-collapse:collapse; margin-top:15px; }
+    th, td { padding:8px; border-bottom:1px solid #344155; }
+    th { background:#0f172a; }
+
+    button {
+        padding:8px 14px;
+        margin-right:10px;
+        background:#1e293b;
+        color:white;
+        border:1px solid #334155;
+        border-radius:8px;
+        cursor:pointer;
+        transition:0.25s ease;
+    }
+
+    /*  Blue hover shade */
+    button:hover {
+        background:#2563eb;          /* blue shade */
+        box-shadow:0 0 12px #2563eb; /* blue glow effect */
+        transform:translateY(-1px);  /* small lift */
+    }
+
+    /* optional: active click effect */
+    button:active {
+        transform:scale(0.97);
+    }
+</style>
+    
+
+ <script>
+function startCapture() {
+    fetch("/api/start");
+}
+
+function stopCapture() {
+    fetch("/api/stop");
+}
+
+function loadPackets() {
+    fetch("/api/packets")
+        .then(r => r.json())
+        .then(packets => {
+            let tbody = document.getElementById("packet-body");
+            tbody.innerHTML = "";
+
+            packets.forEach(pkt => {
+                let row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${pkt.src}</td>
+                    <td>${pkt.dst}</td>
+                    <td>${pkt.proto}</td>
+                    <td>${pkt.sport || "-"}</td>
+                    <td>${pkt.dport || "-"}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        });
+}
+
+setInterval(loadPackets, 1000);
+</script>
+
+
+</head>
+
+<body>
+
+<h2>QUOR – Packet Capture</h2>
+
+<button onclick="startCapture()">Start Capture</button>
+<button onclick="stopCapture()">Stop Capture</button>
+
+<table>
+    <thead>
+        <tr>
+            <th>Source</th>
+            <th>Destination</th>
+            <th>Protocol</th>
+            <th>Source Port</th>
+            <th>Destination Port</th>
+        </tr>
+    </thead>
+    <tbody id="packet-body"></tbody>
+</table>
+
+</body>
+</html>
